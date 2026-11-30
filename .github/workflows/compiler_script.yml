@@ -56,7 +56,7 @@ jobs:
               ( if grep -qE "^generate:" Makefile 2>/dev/null; then make generate 2>&1 | tail -n 30; else go generate ./... 2>&1 | tail -n 20; fi ) || true
               go build -mod=mod ./... 2>&1 | tail -n 90 ;;
             cargo) rustup default stable >/dev/null 2>&1 || true; cargo build --workspace 2>&1 | tail -n 90 ;;
-            maven) mvn -B -DskipTests -Dgpg.skip=true -Dmaven.gpg.skip=true -Dmaven.wagon.http.retryHandler.count=3 install 2>&1 | tail -n 90 ;;
+            maven) mvn -B -DskipTests -Dmaven.test.skip=true -Dgpg.skip=true -Dmaven.gpg.skip=true -Dmaven.wagon.http.retryHandler.count=3 install 2>&1 | tail -n 90 ;;
             gradle) chmod +x gradlew 2>/dev/null || true; ./gradlew build -x test 2>&1 | tail -n 90 ;;
             cmake) cmake -S . -B build -DCMAKE_BUILD_TYPE=Release 2>&1 | tail -n 60; echo "configure-exit=$?" ;;
             meson) ./configure --target-list=x86_64-softmmu 2>&1 | tail -n 40; echo "configure-exit=$?" ;;
